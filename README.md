@@ -5,7 +5,6 @@ The project replicates a modern backend setup similar to a real production envir
 ## 🛠️ Frameworks & Tools
 [![Git Bash Badge](https://img.shields.io/badge/-Git%20Bash-F05032?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)[![GitHub Badge](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/)[![PHP Badge](https://img.shields.io/badge/-PHP-777BB4?style=flat-square&logo=php&logoColor=white)](https://www.php.net/)[![Laravel Badge](https://img.shields.io/badge/-Laravel-FF2D20?style=flat-square&logo=laravel&logoColor=white)](https://laravel.com/)[![Filament Badge](https://img.shields.io/badge/-Filament-1A1A1A?style=flat-square&logo=laravel&logoColor=FF2D20)](https://filamentphp.com/)[![Nginx Badge](https://img.shields.io/badge/-Nginx-009639?style=flat-square&logo=nginx&logoColor=white)](https://nginx.org/)[![MySQL Badge](https://img.shields.io/badge/-MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)](https://www.mysql.com/)
 [![Redis Badge](https://img.shields.io/badge/-Redis-DC382D?style=flat-square&logo=redis&logoColor=white)](https://redis.io/)[![Postman Badge](https://img.shields.io/badge/-Postman-FF6C37?style=flat-square&logo=postman&logoColor=white)](https://www.postman.com/)[![Docker Badge](https://img.shields.io/badge/-Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)[![REST API Badge](https://img.shields.io/badge/-RESTful%20API-02569B?style=flat-square&logo=fastapi&logoColor=white)](https://restfulapi.net/)[![VS Code Badge](https://img.shields.io/badge/-VS%20Code-007ACC?style=flat-square&logo=visualstudiocode&logoColor=white)](https://code.visualstudio.com/)[![Docker Desktop Badge](https://img.shields.io/badge/-Docker%20Desktop-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/products/docker-desktop/)[![Windows Badge](https://img.shields.io/badge/-Windows-0078D6?style=flat-square&logo=windows&logoColor=white)](https://www.microsoft.com/windows)
-...badge for doker, doker desktop, ...
 
 ## 📁 Project Structure
 
@@ -82,9 +81,7 @@ docker compose exec db mysql -uapp -papp -h 127.0.0.1
 # password: app
 ```
 
-> 🧩 **Note**:
-<br>
-> The db service doesn't expose a port in docker-compose.yml, because Laravel and other containers communicate internally over the Docker network. This improves security and avoids port conflicts on Windows.
+> 🧩 **Note**: The db service doesn't expose a port in docker-compose.yml, because Laravel and other containers communicate internally over the Docker network. This improves security and avoids port conflicts on Windows.
 
 ### 5. Creating Admin User
 
@@ -121,6 +118,29 @@ php artisan make:filament-resource Post
 ```
 
 New files were added to ```./backend/app/Filament/Resources/PostResource.php```. There, it's possible to modify fields, filters and tables. In the admin panel (```/admin```), a new Posts section with CRUD interface was created.
+
+### 7. GitLab Repository Setup
+
+GitLab requires a public SSH key to pull/push repositories. It's needed to generate a key:
+
+```bash
+ssh-keygen -t ed25519 -C "your_email@example.com"
+# Enter to accept default path
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+Copy the public key and add to GitLab → Settings → SSH Keys:
+
+```bash
+clip < ~/.ssh/id_ed25519.pub
+```
+
+It's possible to test the connection:
+
+```bash
+ssh -T git@gitlab.com
+```
 
 ## 🧱 Useful Commands
 
