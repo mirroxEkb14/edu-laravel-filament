@@ -115,7 +115,7 @@ It's possible to test the connection:
 ssh -T git@gitlab.com
 ```
 
-## Resoruce Creation
+## ☁️ Resoruce Creation
 
 Enter laravel-filament container:
 ```bash
@@ -138,6 +138,47 @@ php artisan make:filament-resource Article --generate
 ```
 
 Rewrite ```form``` and ```create``` functions in ```app/Filament/Resources/ArticleResource.php``` <b>(see the corresponding file)</b>.
+
+## 👤 Authentication Template
+
+Install Laravel Breeze:
+```bash
+docker compose exec app bash
+composer require laravel/breeze --dev
+php artisan breeze:install blade
+exit
+```
+
+Configure the frontend part (Blade template + Tailwind):
+```bash
+cd backend/
+npm install
+npm run dev
+```
+
+Set the User as "requires verification" by adding ```implements MustVerifyEmail``` in ```User.php```.
+
+Edit ```backend/.env``` <b>(see the code in the file starting with "MAIL_" and "QUEUE_")</b>.
+
+After this, on ```http://localhost:8080``` the "Log in" and "Register" buttons appear. If the admin's already logged in, it'll be "Dashboard" (where the admin can log out).
+
+Confirmation link is sent to ```laravel.log```:
+```bash
+docker compose exec app tail -n 100 storage/logs/laravel.log
+```
+
+The output is HTML-like script containing several links. It's needed to replace ```&amp;``` with ```&``` and follow it:
+```bash
+http://localhost:8080/verify-email/1/c530c3f4079a09f7804259002307b5e50c656d52?expires=1763566766&amp;signature=d38f4957...
+```
+
+After following the modified link, the admin's redirected to ```http://localhost:8080/dashboard``` with a message about successful verification. It's possible to check the ```email_verified_at``` status in the DB:
+```bash
+docker compose exec db mysql -uapp -papp -h 127.0.0.1
+# app
+mysql> USE edu_filament;
+mysql> SELECT id, name, email, email_verified_at FROM users;
+```
 
 ## 🧱 Useful Commands
 
