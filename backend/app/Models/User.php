@@ -11,6 +11,7 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     /** 
      * @use HasFactory<\Database\Factories\UserFactory>
+     * 
      * Sets the user as "requires verification"
      */
     use HasFactory, Notifiable;
@@ -47,5 +48,11 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    // Define relationship to Article model
+    public function articles()
+    {
+        return $this->hasMany(\App\Models\Article::class);
     }
 }

@@ -1,53 +1,58 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Articles
+        </h2>
+    </x-slot>
 
-@section('title', 'Articles')
+    <div class="py-8">
+        <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
+            @if ($articles->isEmpty())
+                <p>No published articles yet.</p>
+            @else
+                <div class="space-y-6">
+                    @foreach ($articles as $article)
+                        <article class="border rounded-lg p-4 bg-white shadow-sm">
+                            <h2 class="text-xl font-semibold mb-2">
+                                <a href="{{ route('articles.show', $article) }}" class="text-blue-600 hover:underline">
+                                    {{ $article->title }}
+                                </a>
+                            </h2>
 
-@section('content')
-    <div class="max-w-4xl mx-auto py-8">
-        <h1 class="text-2xl font-bold mb-6">Articles</h1>
-
-        @if ($articles->isEmpty())
-            <p>No published articles yet.</p>
-        @else
-            <div class="space-y-6">
-                @foreach ($articles as $article)
-                    <article class="border rounded-lg p-4 bg-white shadow-sm">
-                        <h2 class="text-xl font-semibold mb-2">
-                            <a href="{{ route('articles.show', $article) }}" class="text-blue-600 hover:underline">
-                                {{ $article->title }}
-                            </a>
-                        </h2>
-
-                        <div class="text-sm text-gray-500 mb-2">
-                            By
-                            <a href="#" class="underline">
-                                {{ $article->user?->name ?? 'Unknown author' }}
-                            </a>
-                            ·
-                            {{ $article->created_at->diffForHumans() }}
-                        </div>
-
-                        @if ($article->categories->isNotEmpty())
-                            <div class="text-sm text-gray-600 mb-2">
-                                Categories:
-                                @foreach ($article->categories as $category)
-                                    <span class="inline-block bg-gray-100 px-2 py-0.5 rounded text-xs mr-1">
-                                        {{ $category->name }}
-                                    </span>
-                                @endforeach
+                            <div class="text-sm text-gray-500 mb-2">
+                                By
+                                @if ($article->user)
+                                    <a href="{{ route('author.show', $article->user) }}" class="underline">
+                                        {{ $article->user->name }}
+                                    </a>
+                                @else
+                                    Unknown author
+                                @endif
+                                · {{ $article->created_at->diffForHumans() }}
                             </div>
-                        @endif
 
-                        <p class="text-gray-800">
-                            {{ \Illuminate\Support\Str::limit(strip_tags($article->content), 200) }}
-                        </p>
-                    </article>
-                @endforeach
-            </div>
+                            @if ($article->categories->isNotEmpty())
+                                <div class="text-sm text-gray-600 mb-2">
+                                    Categories:
+                                    @foreach ($article->categories as $category)
+                                        <span class="inline-block bg-gray-100 px-2 py-0.5 rounded text-xs mr-1">
+                                            {{ $category->name }}
+                                        </span>
+                                    @endforeach
+                                </div>
+                            @endif
 
-            <div class="mt-6">
-                {{ $articles->links() }}
-            </div>
-        @endif
+                            <div class="text-gray-800">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($article->content), 200) }}
+                            </div>
+                        </article>
+                    @endforeach
+                </div>
+
+                <div class="mt-6">
+                    {{ $articles->links() }}
+                </div>
+            @endif
+        </div>
     </div>
-@endsection
+</x-app-layout>

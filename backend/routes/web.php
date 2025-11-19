@@ -3,6 +3,7 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\AuthorController;
 
 // Main page — Welcome view
 Route::get('/', function () {
@@ -16,6 +17,9 @@ Route::get('/articles', [ArticleController::class, 'index'])
 // View a single article
 Route::get('/articles/{article}', [ArticleController::class, 'show'])
     ->name('articles.show');
+
+Route::get('/author/{user}', [AuthorController::class, 'show'])
+    ->name('author.show');
 
 // Dashboard route
 Route::get('/dashboard', function () {
