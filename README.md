@@ -32,6 +32,7 @@ edu-laravel-filament/
 > - [Git Bash](https://git-scm.com/install/windows) or WSL2 terminal  
 
 ### 1. Cloning the repository
+
 ```bash
 git clone https://gitlab.com/vance_7187-group/edu-laravel-filament.git
 ```
@@ -45,7 +46,6 @@ chmod +x docker/php/entrypoint.sh
 #### 2.1. Manual Laravel setup
 
 Without the initial script it's needed to run Laravel setup commands:
-
 ```bash
 docker compose exec app bash
 composer install || composer create-project laravel/laravel .
@@ -68,14 +68,13 @@ This starts:
 - **edu_db** — MySQL (internal port 3306, not exposed)
 - **edu_redis** — Redis on port 6379
 
-If everything is correct, the default Laravel welcome page will be at http://localhost:8080.
+If everything is correct, the default Laravel welcome page will be at `http://localhost:8080`.
 
 In Docker Desktop, in the Containers section, the **edu-laravel-filament** project will be with four containers.
 
 ### 4. Accessing the DB via console
 
 Even though the db container doesn’t expose ports to the host machine, it's still possible to access MySQL directly inside Docker’s internal network:
-
 ```bash
 docker compose exec db mysql -uapp -papp -h 127.0.0.1
 # password: app
@@ -85,7 +84,7 @@ docker compose exec db mysql -uapp -papp -h 127.0.0.1
 
 ### 5. Creating Admin User
 
-> **Filament** is installed automatically along with the entrypoint script, thus http://localhost:8080/admin is already working.
+> **Filament** is installed automatically along with the entrypoint script, thus `http://localhost:8080/admin` is already working.
 
 ```bash
 docker compose exec app bash
@@ -95,31 +94,7 @@ php artisan make:filament-user
 # Password: app
 ```
 
-### 6. Creating Post Resource
-
-```bash
-docker compose exec app bash
-php artisan make:model Post -m
-```
-
-Add the following fields to the migration ```./backend/database/migraiotns/..._create_posts_table.php```:
-
-```bash
-$table->string('title');
-$table->text('content')->nullable();
-$table->boolean('is_published')->default(false);
-```
-
-Apply migration and create the resource for Filament:
-
-```bash
-php artisan migrate
-php artisan make:filament-resource Post
-```
-
-New files were added to ```./backend/app/Filament/Resources/PostResource.php```. There, it's possible to modify fields, filters and tables. In the admin panel (```/admin```), a new Posts section with CRUD interface was created.
-
-### 7. GitLab Repository Setup
+### 6. GitLab Repository Setup
 
 GitLab requires a public SSH key to pull/push repositories. It's needed to generate a key:
 
@@ -131,33 +106,46 @@ ssh-add ~/.ssh/id_ed25519
 ```
 
 Copy the public key and add to GitLab → Settings → SSH Keys:
-
 ```bash
 clip < ~/.ssh/id_ed25519.pub
 ```
 
 It's possible to test the connection:
-
 ```bash
 ssh -T git@gitlab.com
 ```
 
+## Resoruce Creation
+
+Enter laravel-filament container:
+```bash
+docker compose exec app bash
+php artisan make:model Article -m
+```
+
+Add the following fields to the migration ```./backend/database/migrations/..._create_articles_table.php``` <b>(see the current file's contents)</b>.
+
+Add additional fields to ```app/Models/Article.php``` <b>(see the corresponding file)</b>.
+
+Apply migration and create the resource for Filament:
+```bash
+php artisan migrate
+```
+
+Create CRUD for Article resource:
+```bash
+php artisan make:filament-resource Article --generate
+```
+
+Rewrite ```form``` and ```create``` functions in ```app/Filament/Resources/ArticleResource.php``` <b>(see the corresponding file)</b>.
+
 ## 🧱 Useful Commands
 
-Start containers:
+Start, Rebuild, Stop containers, Stop & remove volumes:
 ```bash
 docker compose up -d
-```
-Rebuild containers:
-```bash
 docker compose up -d --build
-```
-Stop containers:
-```bash
 docker compose down
-```
-Stop & remove volumes:
-```bash
 docker compose down -v
 ```
 
