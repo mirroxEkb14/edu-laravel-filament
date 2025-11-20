@@ -23,6 +23,13 @@ class UserResource extends Resource
     {
         return $form
             ->schema([
+                Forms\Components\TextInput::make('name')
+                    ->required()
+                    ->maxLength(255),
+                Forms\Components\TextInput::make('email')
+                    ->email()
+                    ->required()
+                    ->maxLength(255),
                 Forms\Components\Select::make('role')
                     ->options([
                         'admin' => 'Admin',
@@ -32,6 +39,12 @@ class UserResource extends Resource
                 Forms\Components\Toggle::make('is_active')
                     ->label('Active')
                     ->default(true),
+                Forms\Components\TextInput::make('password')
+                    ->password()
+                    ->revealable()
+                    ->required(fn (string $context) => $context === 'create')
+                    ->dehydrateStateUsing(fn ($state) => ! empty($state) ? bcrypt($state) : null)
+                    ->dehydrated(fn ($state) => filled($state)),
             ]);
     }
 
@@ -51,6 +64,7 @@ class UserResource extends Resource
             ->actions([
                 Tables\Actions\ViewAction::make(),
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
