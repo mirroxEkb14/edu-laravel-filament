@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\MyArticleController;
+use App\Http\Controllers\SearchController;
 
 // Main page — Welcome view
 Route::get('/', function () {
@@ -26,6 +27,9 @@ Route::get('/author/{user}', [AuthorController::class, 'show'])
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+// Search route
+Route::get('/search', SearchController::class)->name('search');
 
 // Profile routes
 Route::middleware('auth', 'verified')->group(function () {

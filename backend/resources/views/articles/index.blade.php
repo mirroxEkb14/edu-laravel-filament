@@ -5,6 +5,23 @@
         </h2>
     </x-slot>
 
+    <form action="{{ route('search') }}" method="GET" class="mb-6">
+        <div class="flex gap-2">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search articles..."
+                class="flex-1 border border-gray-300 rounded-md px-3 py-2"
+            >
+            <button
+                type="submit"
+                class="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700"
+            >
+                Search
+            </button>
+        </div>
+    </form>
+
     <div class="py-8">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8">
             @if ($articles->isEmpty())
