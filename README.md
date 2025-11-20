@@ -141,6 +141,8 @@ Rewrite ```form``` and ```create``` functions in ```app/Filament/Resources/Artic
 
 ## 👤 Authentication Template
 
+### 1. Log Verification
+
 Install Laravel Breeze:
 ```bash
 docker compose exec app bash
@@ -179,6 +181,10 @@ docker compose exec db mysql -uapp -papp -h 127.0.0.1
 mysql> USE edu_filament;
 mysql> SELECT id, name, email, email_verified_at FROM users;
 ```
+
+### 2. Gmail Verification
+
+In the Google Account settings, under <b>App passwords</b>, it's needed to create an app password — 16-digit Google generated. After this, the <b>.env</b> file must be updated.
 
 ## 🧱 Useful Commands
 
