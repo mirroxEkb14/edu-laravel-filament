@@ -98,10 +98,15 @@ TEXT,
         ];
 
         foreach ($articles as $data) {
-            $user = User::where('email', $data['author_email'])->first();
+            $user = User::where('email', $data['author']['email'])->first();
             if (! $user) {
-                $user = User::factory()->create([
-                    'email' => $data['author_email'],
+                $user = User::create([
+                    'name'              => $data['author']['name'],
+                    'email'             => $data['author']['email'],
+                    'password'          => Hash::make('app'),
+                    'role'              => $data['author']['role'],
+                    'is_active'         => true,
+                    'email_verified_at' => now(),
                 ]);
             }
 

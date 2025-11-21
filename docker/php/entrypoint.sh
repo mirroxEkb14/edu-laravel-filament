@@ -49,6 +49,7 @@ exit(1);
 # run migrations
 echo "[entrypoint] Running migrations (safe)"
 php artisan migrate --force || true
+php artisan db:seed --force || true
 
 echo "[entrypoint] Starting PHP-FPM"
 exec php-fpm
