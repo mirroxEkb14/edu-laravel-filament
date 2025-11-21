@@ -27,6 +27,38 @@ edu-laravel-filament/
 
 ## 🚀 Project Startup
 
+### 1. Seeders
+
+Clone the repository:
+```bash
+git clone https://gitlab.com/vance_7187-group/edu-laravel-filament.git
+cd edu-laravel-filament
+```
+
+Give the necessary priviliges for <b>entrypoint</b>:
+```bash
+chmod +x docker/php/entrypoint.sh
+```
+
+Launch Docker:
+```bash
+docker compose up -d --build
+```
+
+Launch the seeders:
+```bash
+docker compose exec app php artisan db:seed
+```
+
+Raise Breeze frontend:
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+### 2. Initial Creation
+
 > 🧰 **Prerequirements:**
 > - [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running  
 > - [Git Bash](https://git-scm.com/install/windows) or WSL2 terminal  
