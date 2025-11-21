@@ -40,10 +40,14 @@ Give the necessary priviliges for <b>entrypoint</b>:
 chmod +x docker/php/entrypoint.sh
 ```
 
+Create <b>.env</b> in <b>backend</b> and copy-paste the contents of <b>.env.example</b>. To prevent ```env: 'bash\r': No such file or directory```, go to ```entrypoint.sh``` opened in VS Code and in the bottom right corner select <b>CRLF</b> that's needed to be changed to <b>LS</b>.
+
 Launch Docker:
 ```bash
 docker compose up -d --build
 ```
+
+When the containers are up, it's needed to wait for about 4-5 minutes for the initial script to finish setting things up (it can be directly monitored in Docker Desktop).
 
 Launch the seeders:
 ```bash
