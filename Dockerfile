@@ -25,7 +25,3 @@ RUN dos2unix /usr/local/bin/app-entrypoint
 # Node.js (Vite)
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
 RUN apt-get install -y nodejs
-
-# install frontend dependencies and build assets
-RUN cd /var/www/html && \
-    if [ -f package.json ]; then npm install && npm run build; fi

@@ -43,6 +43,13 @@ docker compose up -d --build
 
 When the containers are up, it's needed to wait for about 4-5 minutes for the initial script to finish setting things up (it can be directly monitored in Docker Desktop).
 
+Install and run Vite server:
+```bash
+> cd backend/
+> npm install
+> npm run build
+```
+
 ## 👤 Authentication Template
 
 In the Google Account settings, under <b>App passwords</b>, it's needed to create an app password — 16-digit Google generated. After this, the <b>.env</b> file should be updated.
