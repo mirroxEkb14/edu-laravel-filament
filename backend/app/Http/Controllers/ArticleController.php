@@ -6,11 +6,13 @@ use Illuminate\Http\Request;
 use App\Models\Article;
 use Illuminate\Contracts\View\View;
 
+/**
+ * Controller is triggered for '/articles' routes.
+ */
 class ArticleController extends Controller
 {
-    /**
-     * List of published articles. Ordered by latest first (created_at desc)
-     */
+   
+    // Is triggered for '/articles' route
     public function index(): View
     {
         $articles = Article::query()
@@ -22,9 +24,7 @@ class ArticleController extends Controller
         return view('articles.index', compact('articles'));
     }
 
-    /**
-     * View a single published article. Returns 404 if the article is not published.
-     */
+    // Is triggered for '/articles/{article}' route
     public function show(Article $article): View
     {
         if (! $article->is_published) {

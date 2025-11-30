@@ -6,9 +6,12 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 
+/**
+ * Controller is triggered for '/authors/{user}' routes.
+ */
 class AuthorController extends Controller
 {
-    // Display the author's profile along with their published articles
+    // Is triggered for '/authors/{user}' route
     public function show(User $user): View
     {
         $articles = $user->articles()

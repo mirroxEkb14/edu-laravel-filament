@@ -5,8 +5,15 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Article;
 
+/**
+ * Controller is triggered when using the search box ('/search?q=...').
+ */
 class SearchController extends Controller
 {
+    /**
+     * Searches only among published articles (article title, article content, author name, category name).
+     * Sorts the results by newest first.
+     */
     public function __invoke(Request $request)
     {
         $query = trim((string) $request->get('q', ''));

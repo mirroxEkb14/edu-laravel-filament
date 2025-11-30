@@ -11,9 +11,6 @@ use Illuminate\Support\Facades\Hash;
 
 class ArticleSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
         $articles = [

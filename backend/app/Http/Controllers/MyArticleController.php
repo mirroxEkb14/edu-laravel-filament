@@ -8,9 +8,14 @@ use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use App\Http\Requests\ArticleRequest;
 
+/**
+ * Controller is triggered for '/my-articles' routes.
+ */
 class MyArticleController extends Controller
 {
+    // Is triggered for '/my-articles' list
     public function index(): View
     {
         $articles = Article::with('categories')
@@ -21,21 +26,17 @@ class MyArticleController extends Controller
         return view('my-articles.index', compact('articles'));
     }
 
+    // Is triggered for '/my-articles/create' form
     public function create(): View
     {
         $categories = Category::where('is_active', true)->orderBy('name')->get();
         return view('my-articles.create', compact('categories'));
     }
 
-    public function store(Request $request): RedirectResponse
+    // Is triggered for '/my-articles' "Create" form submission
+    public function store(ArticleRequest  $request): RedirectResponse
     {
-        $data = $request->validate([
-            'title'       => ['required', 'string', 'max:255'],
-            'content'     => ['required', 'string'],
-            'is_published'=> ['nullable', 'boolean'],
-            'categories'  => ['array'],
-            'categories.*'=> ['integer', 'exists:categories,id'],
-        ]);
+        $data = $request->validated();
 
         $article = new Article();
         $article->title        = $data['title'];
@@ -53,9 +54,9 @@ class MyArticleController extends Controller
             ->with('status', 'Article created.');
     }
 
+    // Is triggered for '/my-articles/{article}/edit' form
     public function edit(Article $article): View
     {
-        // ensure the article belongs to the authenticated user
         if ($article->user_id !== Auth::id()) {
             abort(403);
         }
@@ -66,19 +67,14 @@ class MyArticleController extends Controller
         return view('my-articles.edit', compact('article', 'categories', 'selectedCategories'));
     }
 
-    public function update(Request $request, Article $article): RedirectResponse
+    // Is triggered for '/my-articles/{article}' "Edit" form submission
+    public function update(ArticleRequest $request, Article $article): RedirectResponse
     {
         if ($article->user_id !== Auth::id()) {
             abort(403);
         }
 
-        $data = $request->validate([
-            'title'       => ['required', 'string', 'max:255'],
-            'content'     => ['required', 'string'],
-            'is_published'=> ['nullable', 'boolean'],
-            'categories'  => ['array'],
-            'categories.*'=> ['integer', 'exists:categories,id'],
-        ]);
+        $data = $request->validated();
 
         $article->title        = $data['title'];
         $article->content      = $data['content'];
@@ -92,6 +88,7 @@ class MyArticleController extends Controller
             ->with('status', 'Article updated.');
     }
 
+    // Is triggered for '/my-articles/{article}' deletion ("Delete")
     public function destroy(Article $article): RedirectResponse
     {
         if ($article->user_id !== Auth::id()) {
