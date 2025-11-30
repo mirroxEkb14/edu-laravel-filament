@@ -33,6 +33,7 @@ edu-laravel-filament/
 
 > 🧰 **Note:**
 > - To remove old DB volumes, use ```docker volume rm edu-laravel-filament_dbdata```
+> - To remove all the stored volumes, use ```docker compose down -v```
 
 Clone the repository:
 ```bash
@@ -56,7 +57,7 @@ Install and run Vite server:
 
 ## 👤 Authentication Template
 
-In the Google Account settings, under <b>App passwords</b>, it's needed to create an app password — 16-digit Google generated. After this, the <b>.env</b> file should be updated.
+In the Google Account settings, under <b>App passwords</b>, it's needed to create an app password — 16-digit Google generated. After this, the <b>.env</b> file should be updated with the "sender" email that will send registration mails to recipients.
 
 ## 📩 Contact
 [![LinkedIn Badge](https://img.shields.io/badge/-LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/daniyar-amirov-103467227)[![GitHub Badge](https://img.shields.io/badge/-GitHub-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/mirroxEkb14)

@@ -21,9 +21,9 @@ class UsersSeeder extends Seeder
             ]
         );
         User::updateOrCreate(
-            ['email' => 'rudywade.cz19@gmail.com'],
+            ['email' => 'queequeg@gmail.com'],
             [
-                'name' => 'Rudy',
+                'name' => 'Dana Scully',
                 'password' => Hash::make('app'),
                 'role' => 'user',
                 'is_active' => true,
@@ -31,9 +31,49 @@ class UsersSeeder extends Seeder
             ]
         );
         User::updateOrCreate(
-            ['email' => 'dancho.rancho07@gmail.com'],
+            ['email' => 'trust_no1@gmail.com'],
             [
-                'name' => 'Daniyar Amirov',
+                'name' => 'Fox Mulder',
+                'password' => Hash::make('app'),
+                'role' => 'user',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        User::updateOrCreate(
+            ['email' => 'blackmesa@gmail.com'],
+            [
+                'name' => 'Gordon Freeman',
+                'password' => Hash::make('app'),
+                'role' => 'user',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        User::updateOrCreate(
+            ['email' => 'ppth@gmail.com'],
+            [
+                'name' => 'Gregory House',
+                'password' => Hash::make('app'),
+                'role' => 'user',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        User::updateOrCreate(
+            ['email' => 'glados@gmail.com'],
+            [
+                'name' => 'Caroline',
+                'password' => Hash::make('app'),
+                'role' => 'user',
+                'is_active' => true,
+                'email_verified_at' => now(),
+            ]
+        );
+        User::updateOrCreate(
+            ['email' => 'nostromo@gmail.com'],
+            [
+                'name' => 'Ellen Ripley',
                 'password' => Hash::make('app'),
                 'role' => 'user',
                 'is_active' => true,

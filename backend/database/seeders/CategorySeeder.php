@@ -39,7 +39,7 @@ class CategorySeeder extends Seeder
             [
                 'name'      => 'Computer Science',
                 'slug'      => 'comp-sci',
-                'is_active' => false,
+                'is_active' => true,
             ],
             [
                 'name'      => 'Theology',

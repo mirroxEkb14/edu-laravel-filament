@@ -20,6 +20,19 @@ class ArticleSeeder extends Seeder
                     'email' => 'admin@example.com',
                     'role'  => 'admin',
                 ],
+                'title' => "Automated Refactoring System for Legacy Codebases Using Machine Learning",
+                'content' => <<<'TEXT'
+Legacy systems often contain complex, unstructured code that becomes expensive to maintain. This article proposes an automated refactoring assistant that analyzes large codebases, detects code smells, and suggests or applies refactoring techniques. Using unsupervised ML models trained on high-quality open-source repositories, the system learns patterns of clean architecture and applies them to legacy modules. The work includes design of the refactoring engine, evaluation on industrial projects, and measurement of maintainability improvements.
+TEXT,
+                'is_published' => false,
+                'categories' => ['sci', 'comp-sci'],
+            ],
+            [
+                'author' => [
+                    'name'  => 'Dana Scully',
+                    'email' => 'queequeg@gmail.com',
+                    'role'  => 'user',
+                ],
                 'title' => "Einstein’s Twin Paradox: A New Interpretation",
                 'content' => <<<'TEXT'
 The twin paradox remains one of the most widely discussed and conceptually challenging thought experiments arising from Einstein’s Special Theory of Relativity. While its traditional formulations rely primarily on inertial frame asymmetry and time dilation effects at relativistic velocities, less attention has been given to the physiological implications of differential aging and the biological constraints inherent to human observers. This article presents a revised interpretation of the twin paradox by integrating relativistic physics with contemporary biomedical research on cellular senescence, metabolic rate variance, and neurobiological time perception. Using a combination of mathematical modeling and comparative analysis of biological time markers, the study argues that relativistic differential aging must be examined not only as a physical phenomenon but also through its measurable impact on human physiology. The findings suggest a more nuanced framework in which physical time dilation and biological aging are related but not strictly parallel processes. This interpretation resolves several conceptual inconsistencies present in classical descriptions of the paradox and proposes a multidisciplinary approach to understanding observer-dependent aging in relativistic contexts. Implications for long-duration spaceflight, human factors research, and future relativistic travel are also discussed.
@@ -29,9 +42,9 @@ TEXT,
             ],
             [
                 'author' => [
-                    'name'  => 'Admin',
-                    'email' => 'admin@example.com',
-                    'role'  => 'admin',
+                    'name'  => 'Fox Mulder',
+                    'email' => 'trust_no1@gmail.com',
+                    'role'  => 'user',
                 ],
                 'title' => 'Cognitive Bias and Extreme Belief Formation in High-Stress Environments',
                 'content' => <<<'TEXT'
@@ -42,9 +55,9 @@ TEXT,
             ],
             [
                 'author' => [
-                    'name'  => 'Admin',
-                    'email' => 'admin@example.com',
-                    'role'  => 'admin',
+                    'name'  => 'Gordon Freeman',
+                    'email' => 'blackmesa@gmail.com',
+                    'role'  => 'user',
                 ],
                 'title' => 'Nonlinear Energy Transfer in Exotic Matter Under High-Intensity Anomalous Spectrometry',
                 'content' => <<<'TEXT'
@@ -55,8 +68,8 @@ TEXT,
             ],
             [
                 'author' => [
-                    'name'  => 'Rudy',
-                    'email' => 'rudywade.cz19@gmail.com',
+                    'name'  => 'Gregory House',
+                    'email' => 'ppth@gmail.com',
                     'role'  => 'user',
                 ],
                 'title' => 'Atypical Presentations of Autoimmune Vasculitis: Diagnostic Frameworks for Low-Probability High-Mortality Cases',
@@ -68,22 +81,22 @@ TEXT,
             ],
             [
                 'author' => [
-                    'name'  => 'Rudy',
-                    'email' => 'rudywade.cz19@gmail.com',
+                    'name'  => 'Caroline',
+                    'email' => 'glados@gmail.com',
                     'role'  => 'user',
                 ],
                 'title' => 'Neural Mapping Fidelity in Human–Machine Cognitive Transfer Systems',
                 'content' => <<<'TEXT'
 This article investigates fidelity constraints in mapping human cognitive structures onto machine-based neural architectures. Using multimodal brain-imaging data and adaptive synaptic modeling, the study evaluates how memory encoding, decision heuristics, and emotional markers degrade or transform during transfer. Results demonstrate that maintaining functional identity requires dynamic recalibration of machine synaptic weights to mirror human neuroplasticity. Findings provide a foundation for safe implementation of hybrid human–AI cognition frameworks.
 TEXT,
-                'is_published' => false,
+                'is_published' => true,
                 'categories' => ['sci', 'comp-sci', 'engin', 'psych'],
             ],
             [
                 'author' => [
-                    'name'  => 'Admin',
-                    'email' => 'admin@example.com',
-                    'role'  => 'admin',
+                    'name'  => 'Ellen Ripley',
+                    'email' => 'nostromo@gmail.com',
+                    'role'  => 'user',
                 ],
                 'title' => 'Failure Propagation in Closed-Loop Life Support Systems under High-Stress Operational Conditions',
                 'content' => <<<'TEXT'
